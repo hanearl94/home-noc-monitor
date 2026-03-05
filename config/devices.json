@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Xfinity Gateway",
+    "ip": "10.0.0.1",
+    "type": "gateway",
+    "priority": "P1"
+  },
+  {
+    "name": "Mysa Thermostat",
+    "ip": "10.0.0.44",
+    "type": "Thermostat",
+    "priority": "P3"
+  },
+  {
+    "name": "Govee Light",
+    "ip": "10.0.0.55",
+    "type": "Light",
+    "priority": "P3"
+  },
+  {
+    "name": "Govee Light",
+    "ip": "10.0.0.109",
+    "type": "Light",
+    "priority": "P3"
+  },
+  {
+    "name": "Victus Windows Laptop",
+    "ip": "10.0.0.121",
+    "type": "laptop",
+    "priority": "P2"
+  },
+  {
+    "name": "Govee Light",
+    "ip": "10.0.0.177",
+    "type": "Light",
+    "priority": "P3"
+  },
+  {
+    "name": "Apple iPhone",
+    "ip": "10.0.0.198",
+    "type": "Smartphone",
+    "priority": "P2"
+  },
+  {
+    "name": "Winix Air Purifier",
+    "ip": "10.0.0.242",
+    "type": "Winix Air Purifier",
+    "priority": "P3"
+  },
+  {
+    "name": "MacBook Air M1",
+    "ip": "10.0.0.30",
+    "type": "Laptop",
+    "priority": "P2"
+  },
+  {
+    "name": "Apple iPhone",
+    "ip": "10.0.0.28",
+    "type": "Smartphone",
+    "priority": "P2"
+  },
+  {
+    "name": "Google Chromecast",
+    "ip": "10.0.0.117",
+    "type": "TV Dongle",
+    "priority": "P3"
+  },
+  {
+    "name": "Samsung S25 Ultra",
+    "ip": "10.0.0.119",
+    "type": "Smartphone",
+    "priority": "P2"
+  }
+]

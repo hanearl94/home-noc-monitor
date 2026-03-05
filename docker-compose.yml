@@ -1,0 +1,65 @@
+services:
+  collector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home-noc-collector
+    environment:
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+      DEVICES_JSON: config/devices.json
+      INTERVAL_S: ${INTERVAL_S:-15}
+      FAIL_THRESHOLD: ${FAIL_THRESHOLD:-3}
+      DEDUP_S: ${DEDUP_S:-600}
+      METRICS_PORT: 8000
+      INTERNET_PING_IP: ${INTERNET_PING_IP:-8.8.8.8}
+      DNS_HOST: ${DNS_HOST:-google.com}
+      RTT_ALERT_MS: ${RTT_ALERT_MS:-100}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config:/app/config
+      - ./collector.log:/app/collector.log
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - noc-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: home-noc-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    restart: unless-stopped
+    networks:
+      - noc-network
+    depends_on:
+      - collector
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: home-noc-grafana
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin}
+    volumes:
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - noc-network
+    depends_on:
+      - prometheus
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  noc-network:
+    driver: bridge
